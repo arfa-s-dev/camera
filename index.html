@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camera</title>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: black;
+      overflow: hidden;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+
+    #message {
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      position: absolute;
+      top: 50%;
+      width: 100%;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="message">Opening camera...</div>
+
+  <video id="camera" autoplay playsinline></video>
+
+  <script>
+    async function openCamera() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: "user"
+          },
+          audio: false
+        });
+
+        const video = document.getElementById("camera");
+        video.srcObject = stream;
+
+        document.getElementById("message").style.display = "none";
+
+        // Try to enter fullscreen
+        if (video.requestFullscreen) {
+          video.requestFullscreen().catch(() => {});
+        }
+
+      } catch (error) {
+        document.getElementById("message").innerText =
+          "Camera access was denied or unavailable.";
+      }
+    }
+
+    openCamera();
+  </script>
+
+</body>
+</html>
